@@ -1,0 +1,17 @@
+{
+  "name": "sistem-antrean-pst-pesawaran",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace pst-pesawaran-backend",
+    "dev:frontend": "npm run dev --workspace pst-pesawaran-frontend",
+    "build": "npm run build --workspace pst-pesawaran-frontend"
+  }
+}

@@ -1,0 +1,12 @@
+# node modules
+node_modules/
+
+# log files
+*.log
+
+# dotenv environment variables file
+.env
+
+# build output
+dist/
+
