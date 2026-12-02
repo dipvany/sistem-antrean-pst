@@ -31,6 +31,7 @@ Monorepo aplikasi dengan API Express/PostgreSQL dan frontend React/Vite. Antrean
 
 Frontend tersedia di `http://localhost:5173`, dan endpoint pemeriksaan backend di `http://localhost:5000/api/health`.
 Tampilan antrean untuk monitor tersedia di `http://localhost:5173/monitor` dan dapat dibuka dari tombol **Tampilan monitor** pada dashboard petugas.
+Panel admin menggunakan sidebar dengan menu **Beranda** (`/admin/dashboard`), **Kelola Antrean** (`/admin/antrean`), dan **Rekap Pengunjung** (`/admin/rekap`).
 
 ## Struktur
 

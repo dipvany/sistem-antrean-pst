@@ -81,7 +81,8 @@ export default function RekapPage() {
   return (
     <div className="min-h-screen bg-canvas">
       <Navbar admin />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+      <main className="admin-main px-4 py-7 sm:px-6 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-bps">Data kunjungan</p>
@@ -131,9 +132,9 @@ export default function RekapPage() {
             </div>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[950px] text-left text-sm">
+            <table className="w-full min-w-[1150px] text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-                <tr><th className="px-5 py-3">Tanggal</th><th className="px-5 py-3">Pengunjung</th><th className="px-5 py-3">Instansi</th><th className="px-5 py-3">Tujuan</th><th className="px-5 py-3">Pendidikan / Pekerjaan</th><th className="px-5 py-3">Status</th></tr>
+                <tr><th className="px-5 py-3">Tanggal</th><th className="px-5 py-3">Pengunjung</th><th className="px-5 py-3">Instansi</th><th className="px-5 py-3">Tujuan</th><th className="px-5 py-3">Detail keperluan</th><th className="px-5 py-3">Pendidikan / Pekerjaan</th><th className="px-5 py-3">Status</th></tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {entries.map((item) => (
@@ -142,12 +143,13 @@ export default function RekapPage() {
                     <td className="px-5 py-4"><p className="font-bold text-slate-800">{item.nama}</p><p className="mt-1 text-xs text-slate-500">{item.nomor_antrean} · {item.email}</p></td>
                     <td className="px-5 py-4 text-slate-600">{item.asal_instansi}</td>
                     <td className="max-w-56 px-5 py-4 text-slate-600">{item.tujuan_kedatangan}</td>
+                    <td className="max-w-64 whitespace-pre-wrap px-5 py-4 text-slate-600">{item.detail_keperluan || "—"}</td>
                     <td className="px-5 py-4 text-slate-600"><p>{item.pendidikan_tertinggi}</p><p className="mt-1 text-xs text-slate-500">{item.pekerjaan_utama}</p></td>
                     <td className="px-5 py-4"><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold capitalize text-slate-600">{item.status_antrean}</span></td>
                   </tr>
                 ))}
-                {!loading && entries.length === 0 && <tr><td colSpan="6" className="px-5 py-12 text-center text-slate-500">Tidak ada data yang sesuai dengan filter.</td></tr>}
-                {loading && <tr><td colSpan="6" className="px-5 py-12 text-center text-slate-500"><span className="inline-flex items-center gap-2"><LoaderCircle size={17} className="animate-spin" /> Memuat rekap...</span></td></tr>}
+                {!loading && entries.length === 0 && <tr><td colSpan="7" className="px-5 py-12 text-center text-slate-500">Tidak ada data yang sesuai dengan filter.</td></tr>}
+                {loading && <tr><td colSpan="7" className="px-5 py-12 text-center text-slate-500"><span className="inline-flex items-center gap-2"><LoaderCircle size={17} className="animate-spin" /> Memuat rekap...</span></td></tr>}
               </tbody>
             </table>
           </div>
@@ -159,6 +161,7 @@ export default function RekapPage() {
             </div>
           </div>
         </section>
+        </div>
       </main>
       <QrModal open={qrOpen} onClose={() => setQrOpen(false)} />
     </div>

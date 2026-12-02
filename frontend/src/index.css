@@ -17,6 +17,18 @@ body {
   min-width: 320px;
   min-height: 100vh;
 }
+
+@media (min-width: 1024px) {
+  .admin-main {
+    margin-left: 18rem;
+    transition: margin-left 200ms ease;
+  }
+
+  body.admin-sidebar-collapsed .admin-main {
+    margin-left: 5rem;
+  }
+}
+
 button,
 input,
 select,

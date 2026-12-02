@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Activity,
   Check,
@@ -41,8 +41,9 @@ function formatTime(value) {
   });
 }
 
-export default function DashboardPage() {
+export default function QueueManage() {
   const [dashboard, setDashboard] = useState(null);
+  const [sortOrder, setSortOrder] = useState("terbaru");
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
   const [callNotice, setCallNotice] = useState("");
@@ -110,10 +111,21 @@ export default function DashboardPage() {
     }
   };
 
+  const sortedVisits = useMemo(() => {
+    const visits = [...(dashboard?.kunjungan ?? [])];
+    return visits.sort((first, second) => {
+      const timeDifference = new Date(first.waktu_daftar) - new Date(second.waktu_daftar);
+      const idDifference = Number(first.id) - Number(second.id);
+      const chronologicalDifference = timeDifference || idDifference;
+      return sortOrder === "terbaru" ? -chronologicalDifference : chronologicalDifference;
+    });
+  }, [dashboard?.kunjungan, sortOrder]);
+
   return (
     <div className="min-h-screen bg-canvas">
       <Navbar admin />
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-10">
+      <main className="admin-main px-4 py-7 sm:px-6 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-bps">
@@ -198,10 +210,24 @@ export default function DashboardPage() {
                 {dashboard?.kunjungan?.length ?? 0} pengunjung terdaftar
               </p>
             </div>
-            <span className="inline-flex items-center gap-2 text-xs font-medium text-emerald-700">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />{" "}
-              Diperbarui otomatis
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                Urutkan
+                <select
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-bps focus:ring-2 focus:ring-blue-100"
+                  value={sortOrder}
+                  onChange={(event) => setSortOrder(event.target.value)}
+                  aria-label="Urutkan daftar antrean"
+                >
+                  <option value="terbaru">Terbaru</option>
+                  <option value="terlama">Terlama</option>
+                </select>
+              </label>
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-emerald-700">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                Diperbarui otomatis
+              </span>
+            </div>
           </div>
           {actionError && (
             <p
@@ -232,7 +258,7 @@ export default function DashboardPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {dashboard?.kunjungan?.map((item) => (
+                {sortedVisits.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
                     <td className="px-6 py-4 font-extrabold text-bps">
                       {item.nomor_antrean}
@@ -354,6 +380,7 @@ export default function DashboardPage() {
             </table>
           </div>
         </section>
+        </div>
       </main>
       <QrModal open={qrOpen} onClose={() => setQrOpen(false)} />
     </div>
