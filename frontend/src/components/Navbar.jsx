@@ -1,6 +1,6 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { BarChart3, LogOut, UserRound } from "lucide-react";
-import logoPst from "./logo-pst.svg";
+import { BarChart3, Headphones, LogOut } from "lucide-react";
+import logoPst from "../assets/logo-pst.svg";
 
 export default function Navbar({ admin = false }) {
   const navigate = useNavigate();
@@ -9,7 +9,7 @@ export default function Navbar({ admin = false }) {
     navigate("/admin/login");
   };
   return (
-    <header className="border-b border-white/15 bg-[#005AA9]">
+    <header className="border-b border-white/15 bg-[#172b42]">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <Link
           to={admin ? "/admin/dashboard" : "/"}
@@ -37,7 +37,7 @@ export default function Navbar({ admin = false }) {
                 `nav-link ${isActive ? "nav-link-active" : ""}`
               }
             >
-              <UserRound size={16} /> <span>Dashboard</span>
+              <Headphones size={16} /> <span>Kelola Antrean</span>
             </NavLink>
             <NavLink
               to="/admin/rekap"
@@ -62,7 +62,7 @@ export default function Navbar({ admin = false }) {
             rel="noreferrer"
             className="hidden text-sm font-semibold text-white/90 hover:text-white sm:block"
           >
-            Situs BPS Pesawaran
+            Tentang Kami
           </a>
         )}
       </div>

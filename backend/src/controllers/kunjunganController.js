@@ -226,6 +226,40 @@ export async function updateQueueStatus(req, res, next) {
   }
 }
 
+export async function repeatQueueCall(req, res, next) {
+  try {
+    const result = await pool.query(
+      `SELECT kode_unik, nomor_antrean, NOW() AS waktu_panggil
+       FROM kunjungan
+       WHERE id = $1 AND tanggal_kedatangan = CURRENT_DATE
+         AND status_antrean = 'dilayani'`,
+      [req.params.id],
+    );
+    if (!result.rows[0]) {
+      const existing = await pool.query(
+        `SELECT status_antrean FROM kunjungan
+         WHERE id = $1 AND tanggal_kedatangan = CURRENT_DATE`,
+        [req.params.id],
+      );
+      const alreadyExists = Boolean(existing.rows[0]);
+      return res.status(alreadyExists ? 409 : 404).json({
+        success: false,
+        error: {
+          code: alreadyExists ? "INVALID_STATE" : "NOT_FOUND",
+          message: alreadyExists
+            ? "Antrean hanya dapat dipanggil ulang saat berstatus dilayani."
+            : "Antrean hari ini tidak ditemukan.",
+        },
+      });
+    }
+
+    req.io.emit("antrean_dipanggil", result.rows[0]);
+    return res.json({ success: true, data: result.rows[0] });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 export async function getRekap(req, res, next) {
   try {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);

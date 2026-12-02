@@ -9,6 +9,7 @@ import {
   Monitor,
   RefreshCw,
   Users,
+  Volume2,
 } from "lucide-react";
 import Navbar from "../../components/Navbar.jsx";
 import QrModal from "../../components/QrModal.jsx";
@@ -44,7 +45,9 @@ export default function DashboardPage() {
   const [dashboard, setDashboard] = useState(null);
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
+  const [callNotice, setCallNotice] = useState("");
   const [busyId, setBusyId] = useState(null);
+  const [callingId, setCallingId] = useState(null);
   const [qrOpen, setQrOpen] = useState(false);
 
   const loadDashboard = useCallback(async () => {
@@ -93,6 +96,20 @@ export default function DashboardPage() {
     }
   };
 
+  const repeatCall = async (item) => {
+    setCallingId(item.id);
+    setActionError("");
+    setCallNotice("");
+    try {
+      await api.post(`/admin/kunjungan/${item.id}/panggil`);
+      setCallNotice(`Panggilan ulang ${item.nomor_antrean} dikirim ke monitor.`);
+    } catch (requestError) {
+      setActionError(getApiError(requestError));
+    } finally {
+      setCallingId(null);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-canvas">
       <Navbar admin />
@@ -103,9 +120,12 @@ export default function DashboardPage() {
               Panel petugas
             </p>
             <h1 className="mt-2 text-3xl font-black text-slate-950">
-              Dashboard antrean
+              Kelola antrean
             </h1>
             <p className="mt-2 text-sm text-slate-500">
+              Pantau antrean hari ini, panggil pengunjung, dan selesaikan layanan.
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
               {new Date().toLocaleDateString("id-ID", {
                 weekday: "long",
                 day: "numeric",
@@ -191,6 +211,14 @@ export default function DashboardPage() {
               {actionError}
             </p>
           )}
+          {callNotice && (
+            <p
+              role="status"
+              className="mx-5 mt-4 rounded-lg bg-blue-50 px-4 py-3 text-sm text-bps sm:mx-6"
+            >
+              {callNotice}
+            </p>
+          )}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left text-sm">
               <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
@@ -252,25 +280,43 @@ export default function DashboardPage() {
                             ) : (
                               <Headphones size={14} />
                             )}{" "}
-                            Layani
+                            Panggil
                           </button>
                         )}
                         {item.status_antrean === "dilayani" && (
-                          <button
-                            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-60"
-                            disabled={busyId === item.id}
-                            onClick={() => updateStatus(item, "selesai")}
-                          >
-                            {busyId === item.id ? (
-                              <LoaderCircle
-                                size={14}
-                                className="animate-spin"
-                              />
-                            ) : (
-                              <Check size={14} />
-                            )}{" "}
-                            Selesai layanan
-                          </button>
+                          <>
+                            <button
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-bps hover:bg-blue-100 disabled:opacity-60"
+                              disabled={callingId === item.id || busyId === item.id}
+                              onClick={() => repeatCall(item)}
+                              title="Kirim panggilan ulang ke monitor"
+                            >
+                              {callingId === item.id ? (
+                                <LoaderCircle
+                                  size={14}
+                                  className="animate-spin"
+                                />
+                              ) : (
+                                <Volume2 size={14} />
+                              )}{" "}
+                              Panggil ulang
+                            </button>
+                            <button
+                              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white hover:bg-emerald-700 disabled:opacity-60"
+                              disabled={busyId === item.id || callingId === item.id}
+                              onClick={() => updateStatus(item, "selesai")}
+                            >
+                              {busyId === item.id ? (
+                                <LoaderCircle
+                                  size={14}
+                                  className="animate-spin"
+                                />
+                              ) : (
+                                <Check size={14} />
+                              )}{" "}
+                              Selesai layanan
+                            </button>
+                          </>
                         )}
                         {item.status_antrean === "selesai" && (
                           <span className="px-3 py-2 text-xs font-medium text-slate-400">
