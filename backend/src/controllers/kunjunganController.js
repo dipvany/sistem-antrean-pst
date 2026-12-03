@@ -131,7 +131,7 @@ export async function getQueueMonitor(_req, res, next) {
          FROM kunjungan WHERE tanggal_kedatangan = CURRENT_DATE`,
       ),
       pool.query(
-        `SELECT nomor_antrean FROM kunjungan
+        `SELECT nomor_antrean, tujuan_kedatangan FROM kunjungan
          WHERE tanggal_kedatangan = CURRENT_DATE AND status_antrean = 'dilayani'
          ORDER BY waktu_daftar ASC, id ASC LIMIT 1`,
       ),
@@ -148,6 +148,7 @@ export async function getQueueMonitor(_req, res, next) {
         tanggal: today.rows[0].tanggal,
         ringkasan: summary.rows[0],
         sedang_dilayani: serving.rows[0]?.nomor_antrean ?? null,
+        tujuan_sedang_dilayani: serving.rows[0]?.tujuan_kedatangan ?? null,
         berikutnya: waiting.rows.map((row) => row.nomor_antrean),
       },
     });
@@ -229,7 +230,7 @@ export async function updateQueueStatus(req, res, next) {
 export async function repeatQueueCall(req, res, next) {
   try {
     const result = await pool.query(
-      `SELECT kode_unik, nomor_antrean, NOW() AS waktu_panggil
+      `SELECT kode_unik, nomor_antrean, tujuan_kedatangan, NOW() AS waktu_panggil
        FROM kunjungan
        WHERE id = $1 AND tanggal_kedatangan = CURRENT_DATE
          AND status_antrean = 'dilayani'`,
@@ -304,7 +305,8 @@ export async function getRekap(req, res, next) {
     );
     const rowsResult = await pool.query(
       `SELECT id, nomor_antrean, nama, email, no_hp, pendidikan_tertinggi, pekerjaan_utama,
-              asal_instansi, tanggal_kedatangan, tujuan_kedatangan, detail_keperluan,
+              asal_instansi, tanggal_kedatangan::text AS tanggal_kedatangan,
+              tujuan_kedatangan, detail_keperluan,
               status_antrean, waktu_daftar, waktu_selesai
        FROM kunjungan ${where}
        ORDER BY tanggal_kedatangan DESC, waktu_daftar DESC

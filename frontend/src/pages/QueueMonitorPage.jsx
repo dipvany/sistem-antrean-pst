@@ -111,9 +111,10 @@ export default function QueueMonitorPage() {
   }, []);
 
   const speakQueueNumber = useCallback(
-    (number) => {
+    (number, purpose) => {
+      const purposeText = purpose ? ` dengan tujuan ${purpose}` : "";
       speak(
-        `Nomor antrean ${formatQueueNumberForSpeech(number)}. Silakan menuju meja pelayanan.`,
+        `Nomor antrean ${formatQueueNumberForSpeech(number)}${purposeText}. Silakan menuju meja pelayanan.`,
       );
     },
     [speak],
@@ -130,7 +131,10 @@ export default function QueueMonitorPage() {
         nextMonitor.sedang_dilayani !== previousCall &&
         soundEnabledRef.current
       ) {
-        speakQueueNumber(nextMonitor.sedang_dilayani);
+        speakQueueNumber(
+          nextMonitor.sedang_dilayani,
+          nextMonitor.tujuan_sedang_dilayani,
+        );
       }
       lastCalledRef.current = nextMonitor.sedang_dilayani;
       setMonitor(nextMonitor);
@@ -147,7 +151,7 @@ export default function QueueMonitorPage() {
     const refresh = () => loadMonitor();
     const repeatCall = (call) => {
       if (soundEnabledRef.current && call?.nomor_antrean) {
-        speakQueueNumber(call.nomor_antrean);
+        speakQueueNumber(call.nomor_antrean, call.tujuan_kedatangan);
       }
     };
     const onConnect = () => setSocketConnected(true);
@@ -379,6 +383,11 @@ export default function QueueMonitorPage() {
                       <p className="mt-1 text-[clamp(4rem,9vw,8rem)] font-black leading-none tracking-[-0.06em] text-white drop-shadow-lg">
                         {monitor.sedang_dilayani || "—"}
                       </p>
+                      {monitor.sedang_dilayani && monitor.tujuan_sedang_dilayani && (
+                        <p className="mt-4 text-sm font-semibold text-cyan-100 sm:text-base">
+                          Tujuan: {monitor.tujuan_sedang_dilayani}
+                        </p>
+                      )}
                       <div className="mt-7 flex items-center gap-3 text-sm text-blue-100/80 sm:text-base">
                         {monitor.sedang_dilayani ? (
                           <>

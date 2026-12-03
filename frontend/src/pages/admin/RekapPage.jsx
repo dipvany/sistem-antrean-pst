@@ -16,6 +16,27 @@ const escapeSpreadsheetText = (value) => {
   return /^[\s]*[=+\-@]/.test(value) ? `'${value}` : value;
 };
 
+function formatArrivalDate(value) {
+  let datePart;
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    datePart = [
+      value.getUTCFullYear(),
+      String(value.getUTCMonth() + 1).padStart(2, "0"),
+      String(value.getUTCDate()).padStart(2, "0"),
+    ].join("-");
+  } else if (typeof value === "string") {
+    datePart = /^(\d{4}-\d{2}-\d{2})/.exec(value)?.[1];
+  }
+
+  if (!datePart) return "—";
+  const [year, month, day] = datePart.split("-").map(Number);
+  const date = new Date(year, month - 1, day);
+  return Number.isNaN(date.getTime()) || date.getFullYear() !== year
+    || date.getMonth() !== month - 1 || date.getDate() !== day
+    ? "—"
+    : date.toLocaleDateString("id-ID");
+}
+
 export default function RekapPage() {
   const [filters, setFilters] = useState({ tanggal_awal: "", tanggal_akhir: "", tujuan_kedatangan: "", q: "" });
   const [appliedFilters, setAppliedFilters] = useState(filters);
@@ -139,7 +160,7 @@ export default function RekapPage() {
               <tbody className="divide-y divide-slate-100">
                 {entries.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50/70">
-                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">{new Date(`${item.tanggal_kedatangan}T00:00:00`).toLocaleDateString("id-ID")}</td>
+                    <td className="whitespace-nowrap px-5 py-4 text-slate-600">{formatArrivalDate(item.tanggal_kedatangan)}</td>
                     <td className="px-5 py-4"><p className="font-bold text-slate-800">{item.nama}</p><p className="mt-1 text-xs text-slate-500">{item.nomor_antrean} · {item.email}</p></td>
                     <td className="px-5 py-4 text-slate-600">{item.asal_instansi}</td>
                     <td className="max-w-56 px-5 py-4 text-slate-600">{item.tujuan_kedatangan}</td>
