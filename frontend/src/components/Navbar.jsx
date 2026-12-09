@@ -55,14 +55,24 @@ export default function Navbar({ admin = false }) {
               </p>
             </div>
           </Link>
-          <a
-            href="https://pesawarankab.bps.go.id"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden text-sm font-semibold text-white/90 hover:text-white sm:block"
-          >
-            Tentang Kami
-          </a>
+          <nav aria-label="Informasi BPS" className="hidden items-center gap-6 sm:flex">
+            <a
+              href="https://pesawarankab.bps.go.id"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-semibold text-white/90 hover:text-white"
+            >
+              Tentang Kami
+            </a>
+            <a
+              href="https://pst.bps.go.id/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-semibold text-white/90 hover:text-white"
+            >
+              Tentang PST
+            </a>
+          </nav>
         </div>
       </header>
     );

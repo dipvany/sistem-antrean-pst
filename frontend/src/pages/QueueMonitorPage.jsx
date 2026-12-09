@@ -6,7 +6,6 @@ import {
   Clock3,
   Expand,
   LoaderCircle,
-  Monitor,
   Radio,
   RefreshCw,
   Users,
@@ -222,7 +221,7 @@ export default function QueueMonitorPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-      <div className="relative mx-auto flex min-h-screen max-w-[1800px] flex-col px-5 py-5 sm:px-8 sm:py-7 lg:px-12 lg:py-8">
+      <div className="relative mx-auto flex min-h-screen max-w-[1800px] flex-col px-4 py-4 sm:px-8 sm:py-6 lg:px-10 lg:py-7">
         <header className="flex items-center justify-between gap-5 border-b border-slate-200 pb-5 sm:pb-7">
           <div className="flex items-center gap-3 sm:gap-4">
             <img
@@ -231,12 +230,7 @@ export default function QueueMonitorPage() {
               className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
             />
             <div>
-              <p className="text-sm font-extrabold sm:text-lg">
-                BPS Kabupaten Pesawaran
-              </p>
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500 sm:text-xs">
-                Pelayanan Statistik Terpadu
-              </p>
+              <p className="text-sm font-extrabold sm:text-lg">PST BPS Pesawaran</p>
             </div>
           </div>
           <div className="flex items-center gap-3 sm:gap-6">
@@ -313,17 +307,7 @@ export default function QueueMonitorPage() {
           </p>
         )}
 
-        <section className="my-auto py-3 sm:py-8">
-          {/* <div className="mb-5 flex items-end justify-between gap-4 sm:mb-8">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-bps sm:text-sm">Informasi antrean</p>
-              <h1 className="mt-2 text-2xl font-black sm:text-4xl lg:text-5xl">Nomor antrean layanan</h1>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base">Mohon perhatikan nomor yang sedang dipanggil.</p>
-            </div>
-            <div className="hidden items-center gap-2 text-xs font-medium text-slate-500 sm:flex">
-              <RefreshCw size={14} /> Pembaruan otomatis
-            </div>
-          </div> */}
+        <section className="my-auto py-3 sm:py-6">
 
           {error && !monitor && (
             <div
@@ -392,12 +376,12 @@ export default function QueueMonitorPage() {
                         {monitor.sedang_dilayani ? (
                           <>
                             <Activity size={18} className="text-cyan-300" />{" "}
-                            Silakan menuju meja pelayanan
+                            Silakan ke meja pelayanan
                           </>
                         ) : (
                           <>
                             <Clock3 size={18} className="text-cyan-300" />{" "}
-                            Petugas akan segera memanggil antrean
+                            Menunggu panggilan
                           </>
                         )}
                       </div>
@@ -435,7 +419,7 @@ export default function QueueMonitorPage() {
                               <span
                                 className={`text-[11px] font-semibold ${index === 0 ? "text-bps" : "text-slate-500"}`}
                               >
-                                {index === 0 ? "Berikutnya" : "Dalam antrean"}
+                                {index === 0 ? "Berikutnya" : "Antrean"}
                               </span>
                             </div>
                             <span
@@ -453,10 +437,9 @@ export default function QueueMonitorPage() {
                               className="mx-auto text-emerald-500"
                             />
                             <p className="mt-2 text-sm font-semibold text-slate-800">
-                              Belum ada antrean berikutnya
+                              Belum ada antrean
                             </p>
                             <p className="mt-1 text-xs text-slate-500">
-                              Nomor antrean baru akan tampil di sini.
                             </p>
                           </div>
                         </div>
@@ -502,7 +485,7 @@ export default function QueueMonitorPage() {
                       </span>
                       <div>
                         <p className="text-[10px] font-semibold text-slate-500 sm:text-xs">
-                          Pengunjung hari ini
+                          Pengunjung
                         </p>
                         <p className="mt-0.5 text-xl font-black text-slate-900">
                           {summary?.total ?? 0}
@@ -528,7 +511,7 @@ export default function QueueMonitorPage() {
                       </span>
                       <div>
                         <p className="text-[10px] font-semibold text-slate-500 sm:text-xs">
-                          Sudah Dilayani
+                          Selesai
                         </p>
                         <p className="mt-0.5 text-xl font-black text-slate-900">
                           {summary?.selesai ?? 0}
@@ -574,30 +557,6 @@ export default function QueueMonitorPage() {
           )}
         </section>
 
-        <footer className="mt-8 border-t border-slate-200 py-4">
-          <p className="sr-only">
-            PST BPS Kabupaten Pesawaran melayani permintaan data statistik,
-            konsultasi statistik, rekomendasi kegiatan statistik, dan akses
-            perpustakaan. Sampaikan kebutuhan Anda kepada petugas kami.
-          </p>
-          <div
-            aria-hidden="true"
-            className="overflow-hidden whitespace-nowrap text-sm font-medium text-slate-600"
-          >
-            <div className="pst-marquee-track flex w-max">
-              <span className="shrink-0 pr-16">
-                PST BPS Kabupaten Pesawaran melayani permintaan data statistik,
-                konsultasi statistik, rekomendasi kegiatan statistik, dan akses
-                perpustakaan. Sampaikan kebutuhan Anda kepada petugas kami.
-              </span>
-              <span className="shrink-0 pr-16">
-                PST BPS Kabupaten Pesawaran melayani permintaan data statistik,
-                konsultasi statistik, rekomendasi kegiatan statistik, dan akses
-                perpustakaan. Sampaikan kebutuhan Anda kepada petugas kami.
-              </span>
-            </div>
-          </div>
-        </footer>
       </div>
     </main>
   );
